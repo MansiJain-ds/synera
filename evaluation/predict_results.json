@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "horizon_windows": {
+      "h30": 2,
+      "h120": 8
+    },
+    "test_rows": 210382,
+    "sklearn": "1.8.0",
+    "note": "Synthetic data. Precursors exist only for the incident types listed in docs/PROJECT_REPORT.md."
+  },
+  "horizons": {
+    "h30": {
+      "reactive_baseline(worst domain score)": {
+        "roc_auc": 0.7425,
+        "pr_auc": 0.0136,
+        "recall_at_5pct_false_positive": 0.2608,
+        "positive_rate": 0.0042
+      },
+      "logistic_regression": {
+        "roc_auc": 0.8354,
+        "pr_auc": 0.235,
+        "recall_at_5pct_false_positive": 0.5499,
+        "positive_rate": 0.0042
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.8676,
+        "pr_auc": 0.4484,
+        "recall_at_5pct_false_positive": 0.6621,
+        "positive_rate": 0.0042
+      }
+    },
+    "h120": {
+      "reactive_baseline(worst domain score)": {
+        "roc_auc": 0.6139,
+        "pr_auc": 0.0263,
+        "recall_at_5pct_false_positive": 0.1249,
+        "positive_rate": 0.0167
+      },
+      "logistic_regression": {
+        "roc_auc": 0.6621,
+        "pr_auc": 0.1729,
+        "recall_at_5pct_false_positive": 0.2869,
+        "positive_rate": 0.0167
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.6738,
+        "pr_auc": 0.278,
+        "recall_at_5pct_false_positive": 0.3571,
+        "positive_rate": 0.0167
+      }
+    }
+  },
+  "lead_time_by_type": {
+    "demand_surge": {
+      "incidents": 75,
+      "warned_before_start": 0.187,
+      "median_lead_min": 30.0
+    },
+    "freezer_failure": {
+      "incidents": 82,
+      "warned_before_start": 0.951,
+      "median_lead_min": 90.0
+    },
+    "inventory_mismatch": {
+      "incidents": 81,
+      "warned_before_start": 0.062,
+      "median_lead_min": 105.0
+    },
+    "payment_gateway": {
+      "incidents": 51,
+      "warned_before_start": 0.961,
+      "median_lead_min": 45.0
+    },
+    "power_failure": {
+      "incidents": 42,
+      "warned_before_start": 0.048,
+      "median_lead_min": 97.5
+    },
+    "rider_shortage": {
+      "incidents": 90,
+      "warned_before_start": 0.3,
+      "median_lead_min": 30.0
+    },
+    "slow_picking": {
+      "incidents": 65,
+      "warned_before_start": 0.923,
+      "median_lead_min": 45.0
+    }
+  },
+  "lead_time_overall": {
+    "warned_before_start": 0.484,
+    "warned_among_types_with_precursor": 0.525
+  },
+  "false_warning_episodes_per_store_month": 3.653,
+  "false_warning_episodes_per_store_month_h30": 1.427,
+  "false_warning_budget_per_store_month": 3.0,
+  "thresholds": {
+    "h30": 0.5048330255721174,
+    "h120": 0.673847738794676
+  },
+  "alert_vs_first_complaint": {
+    "incidents_with_complaint_signal": 92,
+    "alerted_before_or_at_first_complaint": 0.829,
+    "median_minutes_earlier": 30.0
+  }
+}

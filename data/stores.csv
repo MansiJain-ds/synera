@@ -1,0 +1,51 @@
+store_id,name,city,lat,lon,capacity_orders_per_hour,setpoint_c,size_factor
+1,Indrapuri,Bhopal,23.26,77.419,85,-19.35,0.927
+2,Vijay Nagar,Indore,22.7118,75.8333,73,-19.16,0.799
+3,Andheri West,Mumbai,19.0664,72.8503,96,-19.28,1.042
+4,Saket,Delhi,28.6118,77.2502,147,-19.0,1.6
+5,Koramangala,Bengaluru,12.9552,77.5714,74,-19.19,0.812
+6,Gachibowli,Hyderabad,17.4047,78.5007,78,-19.15,0.856
+7,Kothrud,Pune,18.5232,73.8321,97,-19.69,1.053
+8,Adyar,Chennai,13.0791,80.2909,104,-19.4,1.131
+9,Salt Lake,Kolkata,22.5297,88.3463,88,-18.17,0.957
+10,Malviya Nagar,Jaipur,26.853,75.7513,87,-19.34,0.95
+11,MP Nagar,Bhopal,23.2047,77.4029,110,-19.53,1.192
+12,Palasia,Indore,22.682,75.8681,105,-18.83,1.139
+13,Powai,Mumbai,19.0847,72.8744,71,-18.3,0.772
+14,Dwarka,Delhi,28.5345,77.1938,90,-19.73,0.98
+15,Indiranagar,Bengaluru,12.9685,77.5934,93,-19.1,1.009
+16,Madhapur,Hyderabad,17.3441,78.4757,70,-19.32,0.768
+17,Hinjewadi,Pune,18.4906,73.8357,98,-19.88,1.067
+18,T Nagar,Chennai,13.1118,80.2458,74,-18.63,0.807
+19,Park Street,Kolkata,22.569,88.3865,117,-19.01,1.275
+20,Vaishali Nagar,Jaipur,26.8925,75.7866,96,-18.96,1.049
+21,Arera Colony,Bhopal,23.2633,77.4119,94,-19.38,1.023
+22,Rau,Indore,22.6832,75.8623,79,-18.77,0.863
+23,Thane West,Mumbai,19.1208,72.8336,89,-19.27,0.971
+24,Rohini,Delhi,28.6358,77.2136,56,-19.07,0.607
+25,Whitefield,Bengaluru,12.9508,77.65,69,-19.55,0.754
+26,Kukatpally,Hyderabad,17.4129,78.454,101,-19.61,1.095
+27,Viman Nagar,Pune,18.5222,73.8773,55,-18.33,0.6
+28,Velachery,Chennai,13.0743,80.2905,114,-19.25,1.236
+29,New Town,Kolkata,22.568,88.38,59,-18.85,0.646
+30,Mansarovar,Jaipur,26.9532,75.7697,111,-19.02,1.208
+31,Kolar Road,Bhopal,23.2661,77.3961,74,-19.22,0.809
+32,Bhawarkua,Indore,22.7238,75.8244,112,-19.25,1.215
+33,Borivali,Mumbai,19.0626,72.8741,95,-18.68,1.033
+34,Lajpat Nagar,Delhi,28.637,77.2444,62,-19.15,0.681
+35,HSR Layout,Bengaluru,12.9303,77.5662,126,-19.08,1.367
+36,Banjara Hills,Hyderabad,17.4094,78.4302,132,-18.99,1.434
+37,Baner,Pune,18.5061,73.8571,90,-18.41,0.984
+38,Anna Nagar,Chennai,13.1177,80.2907,86,-18.66,0.934
+39,Howrah,Kolkata,22.5602,88.3489,88,-18.81,0.961
+40,C Scheme,Jaipur,26.9025,75.8357,72,-19.28,0.784
+41,Bairagarh,Bhopal,23.2472,77.4009,121,-19.69,1.316
+42,Saket,Indore,22.7306,75.8564,80,-18.53,0.873
+43,Navi Mumbai,Mumbai,19.0741,72.8466,91,-18.52,0.987
+44,Noida Sec 62,Delhi,28.6097,77.1967,75,-19.07,0.82
+45,Jayanagar,Bengaluru,13.005,77.6096,78,-18.73,0.855
+46,Secunderabad,Hyderabad,17.3893,78.5101,67,-18.61,0.727
+47,Hadapsar,Pune,18.5098,73.8916,126,-18.58,1.369
+48,OMR,Chennai,13.0798,80.2875,88,-18.54,0.962
+49,Behala,Kolkata,22.5313,88.3704,117,-19.23,1.273
+50,Jagatpura,Jaipur,26.8594,75.7289,92,-18.24,1.003

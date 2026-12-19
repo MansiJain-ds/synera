@@ -1,0 +1,6 @@
+[run]
+source = core, engine, sim
+include = */core/*, */engine/*, */sim/*, */generate_data.py, */simulate_impact.py, */load_to_db.py
+omit = */train_rc.py, */predict.py, */nlp.py, */bootstrap.py, */mqtt_bridge.py
+[report]
+show_missing = False

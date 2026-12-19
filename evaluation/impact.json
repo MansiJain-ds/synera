@@ -1,0 +1,210 @@
+{
+  "assumptions": {
+    "human_reaction_median_min": 20.0,
+    "human_reaction_sigma": 0.6,
+    "extra_diagnosis_min_if_silo_guess_wrong": 30.0,
+    "approval_click_median_min": 5.0,
+    "approval_click_sigma": 0.6,
+    "human_with_evidence_median_min": 8.0,
+    "human_with_evidence_sigma": 0.5,
+    "refund_share_of_order_value_per_complaint": 0.6,
+    "effectiveness_per_playbook": {
+      "freezer_failure": 0.85,
+      "rider_shortage": 0.55,
+      "slow_picking": 0.5,
+      "inventory_mismatch": 0.6,
+      "payment_gateway": 0.6,
+      "power_failure": 0.6,
+      "demand_surge": 0.45
+    },
+    "action_seconds_per_playbook": {
+      "freezer_failure": 4,
+      "rider_shortage": 300,
+      "slow_picking": 10,
+      "inventory_mismatch": 8,
+      "payment_gateway": 3,
+      "power_failure": 6,
+      "demand_surge": 300
+    },
+    "monte_carlo_draws": 300,
+    "seed": 2026,
+    "note": "Reaction times and playbook effectiveness are ASSUMPTIONS, not measurements. Change them and re-run to see the sensitivity."
+  },
+  "evaluation_period": {
+    "test_stores": 15,
+    "store_months": 75.0,
+    "real_incidents": 487,
+    "orders_total": 1329949
+  },
+  "headline": {
+    "manual": {
+      "loss_inr": {
+        "mean": 1796182.19679013,
+        "p5": 1767045.5519724705,
+        "p95": 1830680.8767170068
+      },
+      "extra_complaints": {
+        "mean": 2141.96336141107,
+        "p5": 2124.3541408789747,
+        "p95": 2162.216113166832
+      },
+      "late_orders_in_incidents": {
+        "mean": 11918.62439431206,
+        "p5": 11800.151560892642,
+        "p95": 12041.277654602989
+      },
+      "median_minutes_to_mitigate": {
+        "mean": 33.342555665312126,
+        "p5": 31.790245353397495,
+        "p95": 34.83296304835528
+      },
+      "incidents_never_mitigated": 57.0
+    },
+    "synera": {
+      "loss_inr": {
+        "mean": 1642591.5751461932,
+        "p5": 1639649.3436842554,
+        "p95": 1645892.9491797972
+      },
+      "extra_complaints": {
+        "mean": 1970.4902765033596,
+        "p5": 1963.7331527186975,
+        "p95": 1977.2978154235718
+      },
+      "late_orders_in_incidents": {
+        "mean": 10834.988360985359,
+        "p5": 10788.971636922897,
+        "p95": 10881.339723264999
+      },
+      "median_minutes_to_mitigate": {
+        "mean": 15.133333333342307,
+        "p5": 15.133333333342307,
+        "p95": 15.133333333342307
+      },
+      "incidents_never_mitigated": 47.0
+    },
+    "loss_saved_inr": {
+      "mean": 153590.62164393696,
+      "p5": 123691.27618326672,
+      "p95": 189697.52040241382
+    },
+    "complaints_avoided": {
+      "mean": 171.47308490771024
+    },
+    "sla_10min_compliance": {
+      "manual": 0.9435,
+      "synera": 0.9443
+    },
+    "auto_resolved_pct": 53.8,
+    "approved_by_human_pct": 29.6,
+    "escalated_with_evidence_pct": 5.7,
+    "missed_by_synera_pct": 10.5,
+    "wrong_auto_action_pct": 0.4,
+    "root_cause_correct_pct": {
+      "manual_first_silo": 74.7,
+      "synera": 84.2
+    },
+    "median_minutes_to_detect": {
+      "manual_incl_reaction": 35.0,
+      "synera": 15.0
+    },
+    "false_alarms": {
+      "synera_false_alert_episodes": 35,
+      "synera_glitches_wrongly_acted_on": 0,
+      "sensor_silo_false_alert_episodes": 174,
+      "sensor_silo_glitches_wrongly_acted_on": 50,
+      "glitches_in_period": 76
+    }
+  },
+  "by_type": {
+    "freezer_failure": {
+      "incidents": 82,
+      "loss_manual_inr": 511172,
+      "loss_synera_inr": 419819,
+      "saved_inr": 91354,
+      "synera_auto_share": 0.659,
+      "synera_approval_share": 0.0,
+      "synera_escalated_share": 0.268,
+      "synera_missed_share": 0.073
+    },
+    "rider_shortage": {
+      "incidents": 90,
+      "loss_manual_inr": 222710,
+      "loss_synera_inr": 210627,
+      "saved_inr": 12083,
+      "synera_auto_share": 0.0,
+      "synera_approval_share": 0.889,
+      "synera_escalated_share": 0.0,
+      "synera_missed_share": 0.111
+    },
+    "slow_picking": {
+      "incidents": 66,
+      "loss_manual_inr": 63751,
+      "loss_synera_inr": 61141,
+      "saved_inr": 2611,
+      "synera_auto_share": 0.864,
+      "synera_approval_share": 0.0,
+      "synera_escalated_share": 0.015,
+      "synera_missed_share": 0.106
+    },
+    "inventory_mismatch": {
+      "incidents": 81,
+      "loss_manual_inr": 136004,
+      "loss_synera_inr": 132494,
+      "saved_inr": 3510,
+      "synera_auto_share": 0.852,
+      "synera_approval_share": 0.0,
+      "synera_escalated_share": 0.0,
+      "synera_missed_share": 0.148
+    },
+    "payment_gateway": {
+      "incidents": 51,
+      "loss_manual_inr": 175987,
+      "loss_synera_inr": 193051,
+      "saved_inr": -17064,
+      "synera_auto_share": 0.902,
+      "synera_approval_share": 0.0,
+      "synera_escalated_share": 0.02,
+      "synera_missed_share": 0.078
+    },
+    "power_failure": {
+      "incidents": 42,
+      "loss_manual_inr": 250254,
+      "loss_synera_inr": 240454,
+      "saved_inr": 9799,
+      "synera_auto_share": 0.857,
+      "synera_approval_share": 0.0,
+      "synera_escalated_share": 0.024,
+      "synera_missed_share": 0.119
+    },
+    "demand_surge": {
+      "incidents": 75,
+      "loss_manual_inr": 436304,
+      "loss_synera_inr": 385006,
+      "saved_inr": 51298,
+      "synera_auto_share": 0.0,
+      "synera_approval_share": 0.853,
+      "synera_escalated_share": 0.04,
+      "synera_missed_share": 0.093
+    }
+  },
+  "sensitivity_human_reaction_median_min": {
+    "10": {
+      "loss_saved_inr": 46717,
+      "saved_pct_of_manual_loss": 2.8
+    },
+    "20": {
+      "loss_saved_inr": 158169,
+      "saved_pct_of_manual_loss": 8.8
+    },
+    "40": {
+      "loss_saved_inr": 489370,
+      "saved_pct_of_manual_loss": 22.9
+    },
+    "60": {
+      "loss_saved_inr": 838365,
+      "saved_pct_of_manual_loss": 33.7
+    }
+  },
+  "not_counted": "Forecast-based pre-emption (acting on the 30-120 minute warning before an incident starts) is NOT counted. Only reaction after the incident starts is modelled, so the saving is conservative on that point; the manual world is generous to humans (it assumes every silo has its own working alarm)."
+}

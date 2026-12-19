@@ -1,0 +1,13 @@
+# SYNERA AI: everything needed to run, test and retrain. Python 3.10 or newer (3.11 recommended).
+flask>=3.0
+apscheduler>=3.10
+requests>=2.31
+python-dotenv>=1.0
+sqlalchemy>=2.0           # unified data layer (SQLite by default, PostgreSQL-ready)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4         # root-cause, forecast and complaint models
+joblib>=1.3
+matplotlib>=3.7           # only for the evaluation plots
+coverage>=7.0             # only for run_tests.py coverage report

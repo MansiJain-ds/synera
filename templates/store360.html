@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNERA · Store 360</title>
+<style>
+:root{--bg:#070d1a;--card:#0e1730;--line:#1e2b4d;--tx:#e8eefc;--mut:#8da0c8;--g:#22c55e;--a:#f59e0b;--r:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,Segoe UI,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0}header a{color:var(--mut);text-decoration:none}
+.sp{flex:1}select{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+main{display:grid;grid-template-columns:1fr 380px;gap:16px;padding:16px 24px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.card.sel{outline:2px solid #38bdf8}.card b{display:block}.card small{color:var(--mut)}
+.score{font-size:30px;font-weight:700;margin-top:6px}
+.green{color:var(--g)}.amber{color:var(--a)}.red{color:var(--r)}.no_data{color:var(--mut)}
+#detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:12px;height:fit-content}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row span:first-child{width:78px;color:var(--mut);text-transform:capitalize}
+.bar{flex:1;height:8px;background:#16213f;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+ul{padding-left:18px;color:#cdd8f3}.empty{color:var(--mut)}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>SYNERA · Store 360</h1><a href="/">← Demo</a><span class="sp"></span>
+<label>Window <select id="win"><option>15</option><option selected>30</option><option>60</option><option>240</option></select> min</label></header>
+<main><section id="grid"></section><aside id="detail"><div class="empty">Select a store to see all six domains.</div></aside></main>
+<script>
+const qs=new URLSearchParams(location.search);let sel=null,data=[];
+const col=s=>s>=80?'var(--g)':s>=55?'var(--a)':'var(--r)';
+function url(p){const u=new URL(p,location.origin);u.searchParams.set('window',document.getElementById('win').value);
+ if(qs.get('as_of'))u.searchParams.set('as_of',qs.get('as_of'));return u}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function load(){try{data=(await (await fetch(url('/api/store360'))).json()).stores||[]}catch(e){return}draw()}
+function draw(){const g=document.getElementById('grid');
+ if(!data.length){g.innerHTML='<div class="empty">No stores yet. Send events to /api/ingest/&lt;source&gt;.</div>';return}
+ g.innerHTML=data.map(s=>`<div class="card ${s.store_id===sel?'sel':''}" data-id="${s.store_id}"><b>#${s.store_id} ${esc(s.name)}</b><small>${esc(s.city||'')}</small>
+ <div class="score ${s.status}">${s.overall??'–'}</div><small>${s.worst_domain?'worst: '+s.worst_domain:s.status==='no_data'?'no data':'all domains healthy'}</small></div>`).join('');
+ g.querySelectorAll('.card').forEach(c=>c.onclick=()=>{sel=+c.dataset.id;draw()});
+ const s=data.find(x=>x.store_id===sel);if(!s)return;
+ document.getElementById('detail').innerHTML=`<h3 style="margin:0 0 4px">#${s.store_id} ${esc(s.name)}</h3><small style="color:var(--mut)">${esc(s.city||'')} · last ${s.window_min} min</small>
+ <div class="score ${s.status}">${s.overall??'–'} <small style="font-size:13px;color:var(--mut)">overall</small></div>`+
+ Object.entries(s.domains).map(([k,v])=>`<div class="row"><span>${k}</span><div class="bar"><i style="width:${v.score??0}%;background:${v.score==null?'transparent':col(v.score)}"></i></div><span style="width:34px;text-align:right">${v.score??'–'}</span></div>`).join('')+
+ `<h4 style="margin:16px 0 4px">Signals</h4>`+(s.signals.filter(x=>!x.includes('no data')).length?'<ul>'+s.signals.filter(x=>!x.includes('no data')).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<div class="empty">Nothing unusual.</div>')}
+document.getElementById('win').onchange=load;load();setInterval(load,10000);
+</script></body></html>

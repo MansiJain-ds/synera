@@ -1,0 +1,19 @@
+# docker compose up --build      then open http://localhost:5000/synera   (login: see SYNERA_USER / SYNERA_PASS below)
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: synera, POSTGRES_PASSWORD: synera, POSTGRES_DB: synera}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U synera"], interval: 5s, retries: 10}
+  app:
+    build: .
+    depends_on: {db: {condition: service_healthy}}
+    ports: ["5000:5000"]
+    environment:
+      SYNERA_DB_URL: postgresql+psycopg2://synera:synera@db/synera     # unified data layer on PostgreSQL (the legacy demo tables stay on SQLite)
+      SYNERA_API_KEYS: change-me-1,change-me-2
+      SYNERA_USER: admin
+      SYNERA_PASS: change-this-password
+      LOG_LEVEL: INFO
+    volumes: ["./models:/app/models", "./evaluation:/app/evaluation"]
+volumes: {pgdata: {}}

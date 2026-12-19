@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNERA AI · Operations Command Center</title>
+<!--
+  Styling: Tailwind CSS.  /static/tailwind.css is a pre-built copy, so the page is fast and works without internet.
+  If that file is missing, the line below loads Tailwind from its CDN instead (needs internet).
+-->
+<link rel="stylesheet" href="/static/tailwind.css" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums;
+         background: radial-gradient(1200px 600px at 85% -10%, rgba(14,165,233,.10), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(16,185,129,.08), transparent 60%), #020617; }
+  .panel { background: rgba(15,23,42,.72); border: 1px solid #1e293b; border-radius: 16px; }
+  .panel-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: #94a3b8; text-transform: uppercase; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 1px 9px; font-size: 11px; font-weight: 600; line-height: 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+         border: 1px solid transparent; transition: transform .12s, background .2s, border-color .2s, opacity .2s; cursor: pointer; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn:focus-visible, select:focus-visible, textarea:focus-visible, .store-card:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+  .btn-red   { background: #e11d48; color: #fff; } .btn-red:hover   { background: #f43f5e; }
+  .btn-amber { background: #d97706; color: #fff; } .btn-amber:hover { background: #f59e0b; }
+  .btn-green { background: #059669; color: #fff; } .btn-green:hover { background: #10b981; }
+  .btn-ghost { background: rgba(30,41,59,.7); color: #e2e8f0; border-color: #334155; } .btn-ghost:hover { background: #1e293b; border-color: #475569; }
+  .spin { width: 14px; height: 14px; border-radius: 9999px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .7s linear infinite; display: inline-block; }
+  /* pipeline stepper */
+  .step .dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px; font-weight: 700; font-size: 13px; flex: none;
+               border: 2px solid #334155; color: #94a3b8; background: #0f172a; transition: all .35s; }
+  .step .line { flex: 1; height: 3px; margin: 0 8px; border-radius: 2px; background: #1e293b; position: relative; overflow: hidden; }
+  .step .line::after { content: ""; position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: #10b981; transition: transform .7s ease; }
+  .step:last-child .line { display: none; }
+  .step[data-state=done] .dot { background: #059669; border-color: #34d399; color: #fff; }
+  .step[data-state=done] .line::after { transform: scaleX(1); }
+  .step[data-state=active] .dot { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; animation: ring 1.4s infinite; }
+  .step[data-state=active] .line::after { transform: scaleX(.4); background: #38bdf8; }
+  .step[data-state=idle] .step-title { color: #64748b; }
+  .step[data-state=done] .step-title { color: #e2e8f0; }
+  .step[data-state=active] .step-title { color: #e0f2fe; }
+  .pipe[data-mode=idle] { opacity: .62; }
+  .pipe { transition: opacity .4s, border-color .4s, box-shadow .4s; }
+  .pipe[data-mode=incident] { border-color: rgba(244,63,94,.55); box-shadow: 0 0 0 1px rgba(244,63,94,.15), 0 10px 40px -12px rgba(244,63,94,.35); }
+  .pipe[data-mode=recovered] { border-color: rgba(16,185,129,.5); box-shadow: 0 10px 40px -14px rgba(16,185,129,.35); }
+  .pipe[data-mode=building] { border-color: rgba(251,191,36,.45); }
+  .bar { height: 6px; border-radius: 9999px; background: #1e293b; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 9999px; transition: width .5s; }
+  /* customer app */
+  .pcard { transition: transform .45s, opacity .45s, max-height .45s; }
+  .pcard.leaving { opacity: 0; transform: scale(.85); pointer-events: none; }
+  .pcard-in { animation: popin .45s ease; }
+  .notice-in { animation: slidedown .4s ease; }
+  .row-in { animation: slidein .35s ease; }
+  .live-dot { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: #10b981; }
+  .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid currentColor; opacity: .6; animation: ping 1.8s infinite; }
+  .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; } .scroll-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
+  .toast { animation: slidein .3s ease; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(56,189,248,.55); } 100% { box-shadow: 0 0 0 12px rgba(56,189,248,0); } }
+  @keyframes ping { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+  @keyframes popin { from { opacity: 0; transform: scale(.88) translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes slidedown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+  @keyframes slidein { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+
+<body class="min-h-full text-slate-200 antialiased">
+
+<!-- ============================== TOP BAR ============================== -->
+<header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/85 backdrop-blur">
+  <div class="mx-auto flex max-w-[1680px] flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 lg:px-5">
+    <div class="flex items-center gap-3">
+      <div class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 text-lg font-extrabold text-slate-950">S</div>
+      <div class="leading-tight">
+        <div class="text-[15px] font-extrabold tracking-tight text-white">SYNERA AI</div>
+        <div class="hidden text-[11px] text-slate-400 sm:block">Predictive Operational Intelligence</div>
+      </div>
+    </div>
+
+    <nav id="viewTabs" class="order-3 flex w-full rounded-xl border border-slate-800 bg-slate-900/80 p-1 text-[13px] font-semibold sm:order-none sm:w-auto" aria-label="Screen layout">
+      <button data-view="split"    class="flex-1 rounded-lg px-3 py-1.5 sm:flex-none">Split screen</button>
+      <button data-view="customer" class="flex-1 rounded-lg px-3 py-1.5 sm:flex-none">Customer app</button>
+      <button data-view="ops"      class="flex-1 rounded-lg px-3 py-1.5 sm:flex-none">Command center</button>
+    </nav>
+
+    <div class="ml-auto flex flex-wrap items-center gap-2">
+      <label class="sr-only" for="storeSel">Dark store</label>
+      <select id="storeSel" class="max-w-[230px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-[13px] font-semibold text-slate-100"></select>
+      <span id="livePill" class="hidden items-center gap-2 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-emerald-300 md:inline-flex"><i class="live-dot text-emerald-400"></i><span id="liveText">Live</span></span>
+      <span id="snPill" class="hidden rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-slate-300 lg:inline-block">ServiceNow: …</span>
+      <button id="btnReset" class="btn btn-ghost" title="Clear tickets and complaints, freezers back to -18 °C, all products visible">Reset demo</button>
+    </div>
+  </div>
+</header>
+
+<main class="mx-auto max-w-[1680px] p-3 lg:p-5">
+  <div id="layout" class="grid gap-4 lg:grid-cols-[minmax(340px,410px)_minmax(0,1fr)]">
+
+    <!-- ============================== CUSTOMER APP ============================== -->
+    <section id="customer" aria-label="Customer quick-commerce app" class="lg:sticky lg:top-[76px] lg:self-start">
+      <div class="mx-auto w-full max-w-[420px] overflow-hidden rounded-[28px] border border-slate-700 bg-slate-900 shadow-2xl shadow-black/50">
+        <div class="flex items-center justify-between bg-gradient-to-r from-emerald-600/25 to-sky-600/20 px-4 py-2 text-[11px] font-semibold text-slate-300">
+          <span>CUSTOMER APP</span><span id="custClock" class="text-slate-400"></span>
+        </div>
+        <div class="scroll-thin max-h-none overflow-y-auto lg:max-h-[calc(100vh-150px)]">
+          <div class="px-4 pb-2 pt-3">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-300">⚡ Delivery in 10 minutes</div>
+                <div id="custStore" class="mt-0.5 text-base font-bold leading-tight text-white">…</div>
+                <div class="text-xs text-slate-400">Delivering from your nearest dark store</div>
+              </div>
+              <button id="cartBtn" class="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-800 text-lg" aria-label="Cart">🛒
+                <span id="cartCount" class="absolute -right-1.5 -top-1.5 hidden h-5 min-w-[20px] rounded-full bg-emerald-500 px-1 text-[11px] font-bold leading-5 text-slate-950">0</span></button>
+            </div>
+            <div class="mt-3 flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-3 py-2 text-sm text-slate-400"><span>🔎</span> Search “milk”, “ice cream”…</div>
+          </div>
+
+          <!-- reaction to a freezer failure -->
+          <div id="notice" class="mx-4 mb-2 hidden rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-[13px] font-medium leading-snug text-amber-200" role="status">
+            <span class="mr-1">⚠️</span>Some frozen items are temporarily unavailable at this store due to quality maintenance.
+          </div>
+
+          <div id="cats" class="scroll-thin flex gap-2 overflow-x-auto px-4 pb-2 pt-1"></div>
+          <div id="grid" class="grid grid-cols-2 gap-3 px-4 pb-3"></div>
+          <p id="gridEmpty" class="hidden px-4 pb-4 text-center text-sm text-slate-400">No items in this category right now.</p>
+
+          <!-- complaint box -->
+          <div class="border-t border-slate-800 bg-slate-950/40 px-4 py-4">
+            <div class="text-sm font-bold text-white">Problem with your order?</div>
+            <p class="text-xs text-slate-400">Write in English or Hinglish. Our AI reads it instantly.</p>
+            <label class="sr-only" for="complaintText">Your complaint</label>
+            <textarea id="complaintText" rows="2" maxlength="300" placeholder="e.g. ice cream poori pighal gayi"
+              class="mt-2 w-full resize-none rounded-xl border border-slate-700 bg-slate-800/70 p-3 text-sm text-slate-100 placeholder-slate-500"></textarea>
+            <div id="quick" class="mt-2 flex flex-wrap gap-1.5"></div>
+            <button id="btnSend" class="btn btn-green mt-3 w-full">Send complaint</button>
+            <div id="sendResult" class="mt-3 hidden rounded-xl border border-slate-700 bg-slate-800/60 p-3 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== COMMAND CENTER ============================== -->
+    <section id="ops" aria-label="SYNERA AI operations command center" class="min-w-0 space-y-4">
+
+      <div id="kpis" class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+        <div class="panel p-4"><div class="panel-title">Dark stores online</div><div id="kStores" class="mt-1 text-3xl font-extrabold text-white">–</div></div>
+        <div class="panel p-4"><div class="panel-title">Live alerts</div><div id="kAlerts" class="mt-1 text-3xl font-extrabold text-white">–</div></div>
+        <div class="panel p-4"><div class="panel-title">Open tickets</div><div id="kTickets" class="mt-1 text-3xl font-extrabold text-white">–</div></div>
+        <div class="panel p-4"><div class="panel-title">AI accuracy</div><div class="mt-1 text-3xl font-extrabold text-white"><span id="kAcc">–</span><span class="text-lg text-slate-400">%</span></div></div>
+        <div class="panel col-span-2 p-4 md:col-span-1"><div class="panel-title">False alarm rate</div><div class="mt-1 text-3xl font-extrabold text-white"><span id="kFa">–</span><span class="text-lg text-slate-400">%</span></div></div>
+      </div>
+
+      <!-- THE AUTOMATED LOOP, STEP BY STEP -->
+      <div class="panel p-4 lg:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="panel-title">Live AI decision pipeline</div>
+            <div id="pipeStore" class="mt-0.5 text-lg font-bold text-white">…</div>
+          </div>
+          <div class="text-xs text-slate-400">Complaint → root cause → ticket → hidden product → recovery, with no human in the loop</div>
+        </div>
+        <div id="pipes" class="mt-4 space-y-3"></div>
+      </div>
+
+      <!-- demo controls -->
+      <div class="panel p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="panel-title">Demo controls <span id="ctlStore" class="ml-1 normal-case tracking-normal text-slate-300"></span></div>
+          <div class="text-xs text-slate-500">Tip: “Sensor spike only”, then type 3 spoilage complaints in the customer app</div>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
+          <button id="btnFailure"  class="btn btn-red">🧊 Simulate freezer failure</button>
+          <button id="btnDelay"    class="btn btn-amber">🛵 Simulate rider delay spike</button>
+          <button id="btnSpike"    class="btn btn-ghost">🌡️ Sensor spike only</button>
+          <button id="btnRecover"  class="btn btn-green">🔧 Technician fixed &amp; recover</button>
+          <button id="btnClear"    class="btn btn-ghost">✅ Clear rider delay</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 xl:grid-cols-3">
+        <div class="panel p-4 xl:col-span-2">
+          <div class="mb-2 flex items-center justify-between"><div class="panel-title">Freezer temperature · all stores</div><div class="text-xs text-slate-500">red line = danger limit</div></div>
+          <div class="relative h-[270px]"><canvas id="tempChart" aria-label="Freezer temperature chart"></canvas><p id="chartFallback" class="absolute inset-0 hidden place-items-center text-sm text-slate-500">Chart library not loaded</p></div>
+        </div>
+        <div class="panel p-4">
+          <div class="panel-title mb-2">Dark stores</div>
+          <div id="storeCards" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 xl:grid-cols-2">
+        <div class="panel p-4">
+          <div class="panel-title mb-2">Live complaint feed · AI classified</div>
+          <ul id="feed" class="scroll-thin max-h-[340px] space-y-2 overflow-y-auto pr-1"></ul>
+        </div>
+        <div class="panel p-4">
+          <div class="panel-title mb-2">ServiceNow tickets</div>
+          <div class="scroll-thin max-h-[340px] overflow-auto">
+            <table class="w-full text-left text-[13px]">
+              <thead class="text-[11px] uppercase text-slate-500"><tr><th class="py-1.5 pr-2">Incident</th><th class="pr-2">Issue</th><th class="pr-2">Store</th><th class="pr-2">Priority</th><th>Status</th></tr></thead>
+              <tbody id="tickets"></tbody>
+            </table>
+            <p id="ticketsEmpty" class="py-6 text-center text-sm text-slate-500">No tickets yet. Click “Simulate freezer failure”.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 xl:grid-cols-2">
+        <div class="panel p-4">
+          <div class="panel-title mb-2">What SYNERA did · activity timeline</div>
+          <ul id="activity" class="scroll-thin max-h-[300px] space-y-2.5 overflow-y-auto pr-1"></ul>
+        </div>
+        <div class="panel p-4">
+          <div class="mb-2 flex items-center justify-between"><div class="panel-title">Model performance</div><span id="aiModel" class="max-w-[60%] truncate text-[11px] text-slate-500"></span></div>
+          <div id="metrics" class="text-sm text-slate-400">Loading…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toasts" class="fixed bottom-4 right-4 z-50 flex w-[min(92vw,360px)] flex-col gap-2" aria-live="polite"></div>
+
+<!-- Chart.js: served locally (fast, works offline); falls back to the CDN if the local file is missing -->
+<script src="/static/chart.umd.js"></script>
+<script>window.Chart || document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"><\/script>')</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   SYNERA front-end. No framework: plain JavaScript + fetch().
+   The page asks the server for ONE JSON answer (/api/state) every 1.5 seconds,
+   and again right after every click, then updates only what changed.
+   ===================================================================== */
+const $ = (selector, root = document) => root.querySelector(selector);
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const S = { store: 101, view: "split", cat: "all", cart: 0, inflight: false, seen: {}, chart: null, metricsAt: 0 };
+try { S.view = localStorage.getItem("synera_view") || "split"; S.store = +localStorage.getItem("synera_store") || 101; } catch (e) {}
+
+/* ---- colour / label tables (full class names, so Tailwind can find them) ---- */
+const PRODUCT_CAT = {
+  frozen:    { label: "Frozen",    badge: "bg-sky-500/15 text-sky-300",       tint: "from-sky-500/25 to-slate-800/60",    chip: "border-sky-500/40 text-sky-200" },
+  dairy:     { label: "Dairy",     badge: "bg-amber-500/15 text-amber-300",   tint: "from-amber-500/25 to-slate-800/60",  chip: "border-amber-500/40 text-amber-200" },
+  bakery:    { label: "Bakery",    badge: "bg-orange-500/15 text-orange-300", tint: "from-orange-500/25 to-slate-800/60", chip: "border-orange-500/40 text-orange-200" },
+  beverages: { label: "Beverages", badge: "bg-violet-500/15 text-violet-300", tint: "from-violet-500/25 to-slate-800/60", chip: "border-violet-500/40 text-violet-200" },
+};
+const COMPLAINT_CAT = {
+  spoilage:      { label: "Spoilage",      cls: "bg-rose-500/15 text-rose-300",     bar: "bg-rose-400" },
+  late_delivery: { label: "Late delivery", cls: "bg-amber-500/15 text-amber-300",   bar: "bg-amber-400" },
+  missing_item:  { label: "Missing item",  cls: "bg-sky-500/15 text-sky-300",       bar: "bg-sky-400" },
+  wrong_address: { label: "Wrong address", cls: "bg-violet-500/15 text-violet-300", bar: "bg-violet-400" },
+  unclassified:  { label: "Unclassified",  cls: "bg-slate-500/15 text-slate-300",   bar: "bg-slate-400" },
+};
+const KIND = { complaint: "bg-sky-400", sensor: "bg-amber-400", rule: "bg-violet-400", hide: "bg-rose-400", ticket: "bg-emerald-400", recover: "bg-teal-400", info: "bg-slate-400" };
+const MODE = {
+  idle:      { label: "Monitoring",        cls: "bg-slate-700/60 text-slate-300" },
+  building:  { label: "Evidence building", cls: "bg-amber-500/15 text-amber-300" },
+  incident:  { label: "Incident active",   cls: "bg-rose-500/15 text-rose-300" },
+  recovered: { label: "Self-healed",       cls: "bg-emerald-500/15 text-emerald-300" },
+};
+const LINE_COLORS = ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb7185", "#2dd4bf"];
+const QUICK = ["frozen momos pani pani ho gaye", "doodh phat gaya", "delivery bohot late hui yaar", "bag mein ek item nahi tha", "rider ne galat gali mein de diya"];
+
+/* ---- small helpers ---- */
+async function api(path, method = "GET", body) {
+  const response = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : undefined, body: body ? JSON.stringify(body) : undefined });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Server error " + response.status);
+  return data;
+}
+function toast(message, type = "info") {
+  const colour = { info: "border-sky-500/40 bg-slate-900", good: "border-emerald-500/50 bg-emerald-950", warn: "border-amber-500/50 bg-amber-950", error: "border-rose-500/50 bg-rose-950" }[type];
+  const el = document.createElement("div");
+  el.className = "toast rounded-xl border px-4 py-3 text-sm font-medium text-slate-100 shadow-xl " + colour;
+  el.textContent = message;
+  $("#toasts").appendChild(el);
+  setTimeout(() => { el.style.transition = "opacity .4s"; el.style.opacity = "0"; setTimeout(() => el.remove(), 450); }, 4200);
+}
+const changed = (key, value) => { const text = JSON.stringify(value); if (S.seen[key] === text) return false; S.seen[key] = text; return true; };
+const temp = (v) => (v == null ? "–" : Number(v).toFixed(1) + " °C");
+
+/* ---- layout switch: split screen / customer only / command center only ---- */
+function setView(view) {
+  S.view = view;
+  try { localStorage.setItem("synera_view", view); } catch (e) {}
+  $("#customer").classList.toggle("hidden", view === "ops");
+  $("#ops").classList.toggle("hidden", view === "customer");
+  $("#layout").className = "grid gap-4 " + (view === "split" ? "lg:grid-cols-[minmax(340px,410px)_minmax(0,1fr)]" : "grid-cols-1");
+  $("#customer").className = view === "split" ? "lg:sticky lg:top-[76px] lg:self-start" : (view === "customer" ? "" : "hidden");
+  if (view === "ops") $("#customer").classList.add("hidden");
+  document.querySelectorAll("#viewTabs button").forEach((b) => {
+    const on = b.dataset.view === view;
+    b.className = "flex-1 rounded-lg px-3 py-1.5 sm:flex-none " + (on ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:bg-slate-800");
+    b.setAttribute("aria-pressed", on);
+  });
+  if (S.chart) setTimeout(() => S.chart.resize(), 50);
+}
+
+/* ---- the one render function: takes the server's answer and updates the screen ---- */
+function render(d) {
+  S.data = d;
+  S.store = d.selected;
+  renderHeader(d); renderKpis(d.kpis); renderPipelines(d); renderProducts(d); renderChart(d);
+  renderStores(d); renderFeed(d.complaints); renderTickets(d.tickets); renderActivity(d.activity);
+}
+function renderHeader(d) {
+  const select = $("#storeSel");
+  if (changed("stores", d.stores.map((s) => s.label))) select.innerHTML = d.stores.map((s) => `<option value="${s.store_id}">${esc(s.label)}</option>`).join("");
+  select.value = d.selected;
+  $("#snPill").textContent = "ServiceNow: " + (d.meta.servicenow.startsWith("ServiceNow") ? "PDI connected" : "mock tickets");
+  $("#aiModel").textContent = d.meta.ai_backend;
+  const store = d.stores.find((s) => s.store_id === d.selected);
+  $("#custStore").textContent = store.label;
+  $("#pipeStore").textContent = store.label;
+  $("#ctlStore").textContent = "· " + store.label;
+}
+function renderKpis(k) {
+  $("#kStores").textContent = k.stores;
+  const alerts = $("#kAlerts"); alerts.textContent = k.alerts; alerts.className = "mt-1 text-3xl font-extrabold " + (k.alerts ? "text-rose-400" : "text-emerald-400");
+  const tickets = $("#kTickets"); tickets.textContent = k.open_tickets; tickets.className = "mt-1 text-3xl font-extrabold " + (k.open_tickets ? "text-amber-300" : "text-white");
+  $("#kAcc").textContent = k.accuracy; $("#kFa").textContent = k.false_alarm_rate;
+}
+
+/* ---- the live pipeline (the star of the demo) ---- */
+function pipeBlock(issue) {
+  const el = document.createElement("div");
+  el.dataset.issue = issue;
+  el.className = "pipe rounded-xl border border-slate-800 bg-slate-950/50 p-4";
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2"><span class="pipe-title text-sm font-bold text-white"></span><span class="mode chip"></span></div>
+      <div class="meters flex flex-wrap items-center gap-2"></div>
+    </div>
+    <ol class="mt-4 grid gap-4 md:grid-cols-4">
+      ${[1, 2, 3, 4].map((n) => `<li class="step" data-n="${n}" data-state="idle">
+        <div class="flex items-center"><span class="dot">${n}</span><span class="line"></span></div>
+        <div class="step-title mt-2 text-[13px] font-bold"></div>
+        <div class="step-detail mt-1 text-xs leading-5 text-slate-400"></div>
+        <div class="step-extra mt-1.5"></div></li>`).join("")}
+    </ol>`;
+  return el;
+}
+function renderPipelines(d) {
+  const box = $("#pipes");
+  d.pipelines.forEach((p) => {
+    let el = box.querySelector(`[data-issue="${p.issue}"]`);
+    if (!el) { el = pipeBlock(p.issue); box.appendChild(el); }
+    el.dataset.mode = p.mode;
+    $(".pipe-title", el).textContent = p.label + " rule";
+    const mode = $(".mode", el); mode.textContent = MODE[p.mode].label; mode.className = "mode chip " + MODE[p.mode].cls;
+    const meters = p.meters.map((m) => {
+      if (m.text !== undefined) return `<span class="chip ${m.ok ? "bg-rose-500/15 text-rose-300" : "bg-emerald-500/15 text-emerald-300"}">${esc(m.label)}: ${esc(m.text)}</span>`;
+      const pct = Math.min(100, Math.round((m.value / m.max) * 100));
+      return `<span class="flex items-center gap-2 text-[11px] text-slate-400">${esc(m.label)} <b class="${m.ok ? "text-rose-300" : "text-slate-200"}">${m.value}/${m.max}</b>
+              <span class="bar w-16"><i class="${m.ok ? "bg-rose-400" : "bg-sky-400"}" style="width:${pct}%"></i></span></span>`;
+    }).join("");
+    if (changed("meters" + p.issue, meters)) $(".meters", el).innerHTML = meters;
+    p.stages.forEach((stage, i) => {
+      const li = el.children[1].children[i];
+      li.dataset.state = stage.state;
+      $(".dot", li).textContent = stage.state === "done" ? "✓" : stage.n;
+      $(".step-title", li).textContent = stage.title;
+      $(".step-detail", li).textContent = stage.detail;
+      let extra = "";
+      if (stage.n === 3 && stage.state === "active") extra = `<span class="inline-flex items-center gap-2 text-xs text-sky-300"><span class="spin"></span>working…</span>`;
+      if (stage.n === 3 && p.ticket && p.ticket.number) extra = `<span class="chip bg-emerald-500/15 font-mono text-emerald-300">${esc(p.ticket.number)}</span> <span class="chip bg-slate-700/60 text-slate-300">${esc(p.ticket.priority)} priority</span>`;
+      if (stage.n === 4 && stage.state === "active") extra = `<span class="chip bg-sky-500/15 text-sky-300">Use “Technician fixed” or “Clear delay” to heal</span>`;
+      if (stage.n === 4 && stage.state === "done") extra = `<span class="chip bg-emerald-500/15 text-emerald-300">Self-healed ✓</span>`;
+      if (changed(`x${p.issue}${stage.n}`, extra)) $(".step-extra", li).innerHTML = extra;
+    });
+  });
+}
+
+/* ---- customer app: items fade out when hidden and pop back when restored ---- */
+function productCard(p) {
+  const cat = PRODUCT_CAT[p.category] || PRODUCT_CAT.frozen;
+  const el = document.createElement("div");
+  el.dataset.key = p.name;
+  el.className = "pcard pcard-in rounded-2xl border border-slate-700/60 bg-slate-800/50 p-2.5";
+  el.innerHTML = `
+    <div class="flex h-[76px] items-center justify-center rounded-xl bg-gradient-to-br ${cat.tint} text-4xl">${p.icon || "🛍️"}</div>
+    <div class="mt-2 flex items-center justify-between gap-1"><span class="chip ${cat.badge}">${cat.label}</span><span class="stock text-[11px] text-slate-400"></span></div>
+    <div class="mt-1 text-[13px] font-semibold leading-tight text-slate-100">${esc(p.name)}</div>
+    <div class="mt-2 flex items-center justify-between"><span class="text-[15px] font-extrabold text-white">₹${p.price}</span>
+      <button class="add rounded-lg border border-emerald-500/50 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/15" aria-label="Add ${esc(p.name)} to cart">ADD</button></div>`;
+  return el;
+}
+function renderProducts(d) {
+  const visible = d.products.visible;
+  const counts = { all: visible.length };
+  visible.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
+  if (S.cat !== "all" && !counts[S.cat] && !d.products.hidden.some((p) => p.category === S.cat)) S.cat = "all";
+  const cats = ["all", "frozen", "dairy", "bakery", "beverages"];
+  if (changed("cats", [S.cat, counts])) {
+    $("#cats").innerHTML = cats.map((c) => {
+      const on = S.cat === c, info = PRODUCT_CAT[c];
+      return `<button data-cat="${c}" class="shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${on ? "border-emerald-400 bg-emerald-500 text-slate-950" : "border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800"}">${c === "all" ? "All" : info.label} <span class="opacity-70">${counts[c] || 0}</span></button>`;
+    }).join("");
+  }
+  const grid = $("#grid");
+  const shown = visible.filter((p) => S.cat === "all" || p.category === S.cat);
+  const existing = new Map([...grid.children].filter((el) => !el.classList.contains("leaving")).map((el) => [el.dataset.key, el]));
+  const keep = new Set(shown.map((p) => p.name));
+  existing.forEach((el, key) => { if (!keep.has(key)) { el.classList.add("leaving"); setTimeout(() => el.remove(), 480); } });
+  shown.forEach((p, i) => {
+    let el = existing.get(p.name) || productCard(p);
+    $(".stock", el).textContent = p.stock + " left";
+    const live = [...grid.children].filter((k) => !k.classList.contains("leaving"));
+    if (live[i] !== el) grid.insertBefore(el, live[i] || null);
+  });
+  $("#gridEmpty").classList.toggle("hidden", shown.length > 0);
+  const notice = $("#notice"), wasHidden = notice.classList.contains("hidden");
+  const show = d.products.hidden.length > 0;
+  notice.classList.toggle("hidden", !show);
+  if (show && wasHidden) { notice.classList.remove("notice-in"); void notice.offsetWidth; notice.classList.add("notice-in"); }
+}
+
+/* ---- chart ---- */
+function renderChart(d) {
+  const canvas = $("#tempChart");
+  if (typeof Chart === "undefined") { $("#chartFallback").classList.replace("hidden", "grid"); return; }
+  const datasets = d.stores.map((s, i) => {
+    const mine = s.store_id === d.selected;
+    return { label: "#" + s.store_id + " " + s.name, data: d.temps[s.store_id] || [], borderColor: LINE_COLORS[i % 6] + (mine ? "" : "88"),
+             borderWidth: mine ? 3 : 1.4, pointRadius: 0, tension: 0.35, order: mine ? 0 : 1 };
+  });
+  datasets.push({ label: "Danger limit " + d.threshold + " °C", data: d.labels.map(() => d.threshold), borderColor: "#f43f5e", borderDash: [6, 5], borderWidth: 1.6, pointRadius: 0, order: 2 });
+  if (!S.chart) {
+    S.chart = new Chart(canvas, {
+      type: "line", data: { labels: d.labels, datasets },
+      options: { animation: false, responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        plugins: { legend: { position: "bottom", labels: { color: "#94a3b8", boxWidth: 12, boxHeight: 3, font: { size: 11 } } } },
+        scales: { y: { min: -25, max: 0, ticks: { color: "#94a3b8", callback: (v) => v + "°" }, grid: { color: "rgba(51,65,85,.5)" } },
+                  x: { ticks: { color: "#64748b", maxTicksLimit: 6 }, grid: { display: false } } } },
+    });
+  } else {
+    S.chart.data.labels = d.labels;
+    S.chart.data.datasets = datasets;
+    S.chart.update("none");                      // "none" = no animation = zero lag
+  }
+}
+
+/* ---- store cards, feed, tickets, activity ---- */
+function renderStores(d) {
+  if (!changed("storecards", [d.selected, d.stores.map((s) => [s.latest_temp, s.status, s.hidden_items])])) return;
+  $("#storeCards").innerHTML = d.stores.map((s) => {
+    const bad = s.status === "alert", mine = s.store_id === d.selected;
+    return `<button data-store="${s.store_id}" class="store-card rounded-xl border p-2.5 text-left transition ${mine ? "border-sky-400 bg-sky-500/10" : "border-slate-800 bg-slate-900/60 hover:border-slate-600"}">
+      <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-200">#${s.store_id}</span><i class="h-2 w-2 rounded-full ${bad ? "bg-rose-400" : "bg-emerald-400"}"></i></div>
+      <div class="truncate text-[11px] text-slate-400">${esc(s.name)} · ${esc(s.city)}</div>
+      <div class="mt-1 text-lg font-extrabold ${bad ? "text-rose-400" : "text-slate-100"}">${temp(s.latest_temp)}</div>
+      <div class="text-[11px] ${s.hidden_items ? "text-amber-300" : "text-slate-500"}">${s.hidden_items ? s.hidden_items + " items hidden" : "all items live"}</div></button>`;
+  }).join("");
+}
+function renderFeed(list) {
+  if (!changed("feed", list.map((c) => c.id))) return;
+  const first = S.feedSeen || new Set();
+  $("#feed").innerHTML = list.map((c) => {
+    const cat = COMPLAINT_CAT[c.category] || COMPLAINT_CAT.unclassified, pct = Math.round((c.confidence || 0) * 100);
+    return `<li class="${first.has(c.id) ? "" : "row-in"} rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+      <div class="text-sm font-medium text-slate-100">“${esc(c.text)}”</div>
+      <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+        <span class="chip ${cat.cls}">${cat.label}</span>
+        <span class="flex items-center gap-1.5">${pct}% sure <span class="bar w-12"><i class="${cat.bar}" style="width:${pct}%"></i></span></span>
+        <span>${esc(c.store)}</span><span>${c.time}</span></div>
+      <div class="mt-1.5 text-xs text-slate-300">Root cause: <b class="font-semibold text-slate-100">${esc(c.root_cause)}</b></div></li>`;
+  }).join("") || '<li class="py-6 text-center text-sm text-slate-500">No complaints yet.</li>';
+  S.feedSeen = new Set(list.map((c) => c.id));
+}
+function renderTickets(list) {
+  $("#ticketsEmpty").classList.toggle("hidden", list.length > 0);
+  if (!changed("tickets", list)) return;
+  const issue = { freezer_failure: "Freezer failure", delivery_delay: "Delivery delay" };
+  $("#tickets").innerHTML = list.map((t) => `<tr class="border-t border-slate-800/80">
+      <td class="py-2 pr-2"><div class="font-mono text-[12px] font-semibold text-slate-100">${esc(t.number || "creating…")}</div>
+          <div class="text-[10px] text-slate-500">${t.source === "servicenow" ? "ServiceNow" : "local mock"}${t.sync === "pending" ? " · sync pending" : ""} · ${t.time}</div></td>
+      <td class="pr-2 text-slate-300">${issue[t.issue] || "Other"}</td><td class="pr-2 text-slate-400">#${t.store_id}</td>
+      <td class="pr-2"><span class="chip ${t.priority === "High" ? "bg-rose-500/15 text-rose-300" : "bg-amber-500/15 text-amber-300"}">${esc(t.priority)}</span></td>
+      <td><span class="chip ${t.status === "Open" ? "bg-rose-500/15 text-rose-300" : "bg-emerald-500/15 text-emerald-300"}">${esc(t.status)}</span></td></tr>`).join("");
+}
+function renderActivity(list) {
+  if (!changed("activity", list.map((a) => a.id))) return;
+  const old = S.actSeen || new Set();
+  $("#activity").innerHTML = list.map((a) => `<li class="${old.has(a.id) ? "" : "row-in"} flex gap-3">
+      <i class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${KIND[a.kind] || "bg-slate-400"}"></i>
+      <div class="min-w-0"><div class="text-[13px] leading-snug text-slate-200">${esc(a.message)}</div>
+      <div class="text-[11px] text-slate-500">${a.time}${a.store ? " · " + esc(a.store) : ""}</div></div></li>`).join("")
+    || '<li class="py-6 text-center text-sm text-slate-500">Nothing yet. Start a demo from the controls.</li>';
+  S.actSeen = new Set(list.map((a) => a.id));
+}
+async function loadMetrics() {
+  try {
+    const m = await api("/api/metrics"), r = m.rules, cats = Object.entries(m.per_category);
+    $("#metrics").innerHTML = `
+      <div class="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+        ${[["Accuracy", Math.round(m.accuracy * 100) + "%"], ["Macro F1", Math.round(m.macro_f1 * 100) + "%"], ["False alarms", (r.false_alarm_rate * 100).toFixed(1) + "%"], ["Detection", (r.detection_rate * 100).toFixed(1) + "%"]]
+          .map(([l, v]) => `<div class="rounded-xl bg-slate-800/60 p-2"><div class="text-lg font-extrabold text-white">${v}</div><div class="text-[11px] text-slate-400">${l}</div></div>`).join("")}</div>
+      <table class="mt-3 w-full text-left text-xs"><thead class="text-[11px] uppercase text-slate-500"><tr><th class="py-1">Category</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+        ${cats.map(([c, v]) => `<tr class="border-t border-slate-800/80"><td class="py-1.5 text-slate-300">${(COMPLAINT_CAT[c] || {}).label || c}</td><td>${Math.round(v.precision * 100)}%</td><td>${Math.round(v.recall * 100)}%</td><td class="font-semibold text-slate-100">${Math.round(v.f1 * 100)}%</td></tr>`).join("")}
+      </tbody></table>
+      <p class="mt-2 text-[11px] leading-4 text-slate-500">Measured on ${m.n} unseen Hinglish/English complaints. False-alarm and detection rates come from replaying ${r.windows} simulated 30-minute windows.</p>`;
+  } catch (e) { /* the next refresh tries again */ }
+}
+
+/* ---- refreshing ---- */
+async function refresh() {
+  if (S.inflight || document.hidden) return;
+  S.inflight = true;
+  try {
+    render(await api("/api/state?store_id=" + S.store));
+    setLive(true);
+    if (!S.metricsAt) { S.metricsAt = Date.now(); loadMetrics(); }
+  } catch (e) { setLive(false); }
+  finally { S.inflight = false; }
+}
+function setLive(ok) {
+  const pill = $("#livePill"), text = $("#liveText");
+  text.textContent = ok ? "Live" : "Server not reachable";
+  pill.className = pill.className.replace(/text-(emerald|rose)-300/, ok ? "text-emerald-300" : "text-rose-300");
+}
+const burst = () => [150, 500, 1000, 1800, 3000].forEach((ms) => setTimeout(refresh, ms));   // quick follow-up refreshes after every click
+
+/* ---- actions ---- */
+async function act(button, path, message, tone = "info") {
+  button.disabled = true;
+  const label = button.innerHTML;
+  button.innerHTML = '<span class="spin"></span> Working…';
+  try {
+    const d = await api(path, "POST", {});
+    if (d.state) render(d.state);
+    if (message) toast(typeof message === "function" ? message(d) : message, tone);
+    burst();
+  } catch (e) { toast(e.message, "error"); }
+  finally { button.disabled = false; button.innerHTML = label; }
+}
+const storePath = (action) => `/api/stores/${S.store}/${action}`;
+
+$("#btnFailure").onclick = (e) => act(e.currentTarget, storePath("inject-failure"), (d) => `Freezer failed at store #${S.store}. ${d.classified_as_spoilage} of 5 complaints read as spoilage. Watch the pipeline.`, "warn");
+$("#btnDelay").onclick   = (e) => act(e.currentTarget, storePath("inject-delay"), (d) => `Rider delay spike at store #${S.store}: ${d.classified_as_late} late-delivery complaints.`, "warn");
+$("#btnSpike").onclick   = (e) => act(e.currentTarget, storePath("spike-temp"), `Freezer sensor spiked at store #${S.store}. Now type 3 spoilage complaints in the customer app.`, "warn");
+$("#btnRecover").onclick = (e) => act(e.currentTarget, storePath("recover"), (d) => d.closed_tickets.length ? "Technician fixed it: ticket resolved, frozen items restored." : "Freezer reset to -18 °C (there was no open freezer ticket).", "good");
+$("#btnClear").onclick   = (e) => act(e.currentTarget, storePath("clear-delay"), (d) => d.closed_tickets.length ? "Delivery bottleneck cleared, ticket resolved." : "No open delivery ticket for this store.", "good");
+$("#btnReset").onclick   = (e) => { S.cart = 0; updateCart(); $("#sendResult").classList.add("hidden"); act(e.currentTarget, "/api/reset-demo", "Demo reset. Ready for a fresh run.", "good"); };
+
+$("#btnSend").onclick = async (event) => {
+  const box = $("#complaintText"), text = box.value.trim(), button = event.currentTarget;
+  if (!text) { toast("Please write your complaint first.", "warn"); box.focus(); return; }
+  button.disabled = true; button.innerHTML = '<span class="spin"></span> AI is reading…';
+  try {
+    const d = await api("/api/complaints", "POST", { store_id: S.store, text });
+    const cat = COMPLAINT_CAT[d.category] || COMPLAINT_CAT.unclassified, pct = Math.round(d.confidence * 100);
+    const result = $("#sendResult");
+    result.innerHTML = `<div class="flex items-center justify-between"><span class="chip ${cat.cls}">${cat.label}</span><span class="text-xs text-slate-400">${pct}% sure</span></div>
+      <div class="bar mt-2"><i class="${cat.bar}" style="width:${pct}%"></i></div>
+      <div class="mt-2 text-xs text-slate-300">Likely cause: <b class="text-slate-100">${esc(d.root_cause)}</b></div>
+      <div class="mt-1 text-[11px] text-slate-500">Complaint received. SYNERA checked its rules immediately.</div>`;
+    result.classList.remove("hidden");
+    box.value = "";
+    render(d.state); burst();
+  } catch (e) { toast(e.message, "error"); }
+  finally { button.disabled = false; button.textContent = "Send complaint"; }
+};
+function updateCart() { const c = $("#cartCount"); c.textContent = S.cart; c.classList.toggle("hidden", S.cart === 0); }
+
+/* ---- clicks on things that are created later (event delegation) ---- */
+document.addEventListener("click", (e) => {
+  const add = e.target.closest(".add");
+  if (add) { S.cart++; updateCart(); add.textContent = "✓"; setTimeout(() => (add.textContent = "ADD"), 700); return; }
+  const cat = e.target.closest("[data-cat]");
+  if (cat) { S.cat = cat.dataset.cat; S.seen.cats = null; if (S.data) renderProducts(S.data); return; }
+  const store = e.target.closest("[data-store]");
+  if (store) selectStore(+store.dataset.store);
+  const quick = e.target.closest("[data-quick]");
+  if (quick) { $("#complaintText").value = quick.dataset.quick; $("#complaintText").focus(); }
+});
+function selectStore(id) {
+  S.store = id; S.seen = {}; S.cat = "all";
+  try { localStorage.setItem("synera_store", id); } catch (e) {}
+  $("#grid").innerHTML = ""; $("#sendResult").classList.add("hidden");
+  refresh();
+}
+$("#storeSel").onchange = (e) => selectStore(+e.target.value);
+document.querySelectorAll("#viewTabs button").forEach((b) => (b.onclick = () => setView(b.dataset.view)));
+$("#complaintText").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#btnSend").click(); } });
+$("#quick").innerHTML = QUICK.map((q) => `<button data-quick="${esc(q)}" class="rounded-full border border-slate-700 bg-slate-800/60 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-slate-700/70">${esc(q)}</button>`).join("");
+setInterval(() => { $("#custClock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }, 1000);
+$("#custClock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+
+/* ---- start ---- */
+setView(S.view);
+refresh();
+setInterval(refresh, 1500);
+setInterval(() => { if (!document.hidden) loadMetrics(); }, 60000);
+</script>
+</body>
+</html>

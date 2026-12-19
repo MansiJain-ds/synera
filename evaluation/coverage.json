@@ -1,0 +1,41 @@
+{
+  "percent_covered": 95.4,
+  "statements": 1895,
+  "missing": 88,
+  "scope": [
+    "*/core/*",
+    "*/engine/*",
+    "*/sim/*",
+    "*/generate_data.py",
+    "*/simulate_impact.py",
+    "*/load_to_db.py"
+  ],
+  "not_counted": [
+    "*/train_rc.py",
+    "*/predict.py",
+    "*/nlp.py",
+    "*/bootstrap.py",
+    "*/mqtt_bridge.py",
+    "engine/*.py training scripts are run, not unit-tested"
+  ],
+  "per_file": {
+    "core/__init__.py": 100.0,
+    "core/ingest.py": 93.5,
+    "core/logging_setup.py": 100.0,
+    "core/models.py": 100.0,
+    "core/security.py": 100.0,
+    "core/seed.py": 96.6,
+    "core/store360.py": 97.2,
+    "core/window_events.py": 100.0,
+    "engine/__init__.py": 100.0,
+    "engine/api.py": 93.9,
+    "engine/features.py": 98.9,
+    "engine/live.py": 87.9,
+    "engine/nlp_model.py": 76.9,
+    "engine/playbooks.py": 100.0,
+    "engine/rootcause.py": 98.5,
+    "sim/__init__.py": 100.0,
+    "sim/text.py": 100.0,
+    "sim/world.py": 99.5
+  }
+}

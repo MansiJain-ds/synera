@@ -1,0 +1,40 @@
+{
+  "machine": {
+    "cpus": 1
+  },
+  "database": "SQLite (WAL) on local disk, the shipped default",
+  "server": "Werkzeug threaded server (development server)",
+  "target": {
+    "stores": 50,
+    "events_per_s_each": 1,
+    "complaints_per_min": 100,
+    "required_events_per_s": 51.7
+  },
+  "phase1_realistic": {
+    "clients": 51,
+    "seconds": 21.0,
+    "requests": 1034,
+    "errors": 0,
+    "achieved_req_per_s": 49.3,
+    "latency_ms": {
+      "p50": 2.9,
+      "p95": 6.4,
+      "p99": 112.7,
+      "max": 147.7
+    }
+  },
+  "phase2_ceiling": {
+    "clients": 4,
+    "batch_size": 500,
+    "seconds": 8.3,
+    "events": 134000,
+    "errors": 0,
+    "events_per_s": 16102,
+    "batch_latency_ms": {
+      "p50": 30.6,
+      "p95": 565.4
+    }
+  },
+  "verdict": "target met",
+  "caveat": "Single process, development server, SQLite. For production use gunicorn/waitress, PostgreSQL, and several workers."
+}

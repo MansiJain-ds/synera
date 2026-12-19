@@ -1,0 +1,6 @@
+# Optional extras. SYNERA works without all of these.
+sentence-transformers>=2.7   # multilingual MiniLM embeddings (about 470 MB download): used by the ORIGINAL demo and engine/nlp.py --minilm check
+faiss-cpu>=1.8               # faster similarity search for the original demo
+paho-mqtt>=1.6               # core/mqtt_bridge.py (real IoT sensors over MQTT)
+psycopg2-binary>=2.9         # PostgreSQL driver (docker-compose uses it)
+gunicorn>=21.2               # production web server (Linux / Docker)

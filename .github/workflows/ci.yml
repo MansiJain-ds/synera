@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Build data and models if they do not match this scikit-learn (about 3 minutes)
+        run: python -m engine.bootstrap
+      - name: Original demo tests (129 checks)
+        run: python test_and_evaluate.py --offline
+      - name: Data layer, engine, API and security tests
+        run: |
+          python test_unified_layer.py
+          python test_engine.py
+      - name: Coverage gate (runtime modules must stay above 85%)
+        run: python run_tests.py --min-coverage 85

@@ -1,0 +1,43 @@
+{
+  "seed": 7,
+  "stores": 50,
+  "days": 180,
+  "windows": 17280,
+  "window_minutes": 15,
+  "skus": 540,
+  "riders": 320,
+  "incidents": 2275,
+  "incidents_by_type": {
+    "freezer_failure": 364,
+    "rider_shortage": 341,
+    "sensor_glitch": 340,
+    "demand_surge": 284,
+    "inventory_mismatch": 264,
+    "slow_picking": 261,
+    "payment_gateway": 247,
+    "power_failure": 174
+  },
+  "complaints": 125238,
+  "complaints_by_language": {
+    "hinglish": 56273,
+    "en": 43935,
+    "hi": 25030
+  },
+  "complaints_by_category": {
+    "late_delivery": 52355,
+    "payment_issue": 20725,
+    "wrong_item": 17631,
+    "missing_item": 16997,
+    "damaged_packaging": 7234,
+    "rider_behaviour": 5638,
+    "spoilage": 4658
+  },
+  "simulated_orders_total": 5740238,
+  "orders_sample_rows": 60000,
+  "sensor_readings_5min": 2592000,
+  "sensor_missing_pct": 0.505,
+  "overlapping_incident_windows": 931,
+  "delivery_calibration": "synthetic only (no real file)",
+  "generated_in_seconds": 16.8,
+  "data_is_synthetic": true
+}

@@ -1,0 +1,1041 @@
+{
+  "meta": {
+    "stores": 50,
+    "windows": 17280,
+    "days": 180,
+    "seed": 7,
+    "train_stores": 30,
+    "val_stores": 5,
+    "test_stores": 15,
+    "train_rows": 44819,
+    "sklearn": "1.8.0",
+    "note": "All numbers come from SYNTHETIC data; real-world performance will be lower."
+  },
+  "methods": {
+    "rules": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.7659137577002053,
+        "root_cause_acc_of_detected": 0.9249329758713136,
+        "root_cause_acc_overall": 0.7084188911704312,
+        "root_cause_any_active": 0.5893223819301848,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.6842105263157895,
+        "false_alert_episodes": 629,
+        "false_alert_per_store_month": 8.386666666666667,
+        "early_detections": 72
+      }
+    },
+    "causal": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.8747433264887063,
+        "root_cause_acc_of_detected": 0.6032863849765259,
+        "root_cause_acc_overall": 0.5277207392197125,
+        "root_cause_any_active": 0.33880903490759756,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.6447368421052632,
+        "false_alert_episodes": 1397,
+        "false_alert_per_store_month": 18.626666666666665,
+        "early_detections": 120
+      }
+    },
+    "silo_sensors": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.26078028747433263,
+        "root_cause_acc_of_detected": 0.8740157480314961,
+        "root_cause_acc_overall": 0.22792607802874743,
+        "root_cause_any_active": 0.1704312114989733,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.6578947368421053,
+        "false_alert_episodes": 174,
+        "false_alert_per_store_month": 2.32,
+        "early_detections": 38
+      }
+    },
+    "silo_complaints": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.08418891170431211,
+        "root_cause_acc_of_detected": 0.024390243902439025,
+        "root_cause_acc_overall": 0.002053388090349076,
+        "root_cause_any_active": 0.004106776180698152,
+        "median_delay_min": 60.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 0,
+        "false_alert_per_store_month": 0.0,
+        "early_detections": 0
+      }
+    },
+    "silo_rider_app": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.36344969199178645,
+        "root_cause_acc_of_detected": 0.519774011299435,
+        "root_cause_acc_overall": 0.188911704312115,
+        "root_cause_any_active": 0.18480492813141683,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.013157894736842105,
+        "false_alert_episodes": 243,
+        "false_alert_per_store_month": 3.24,
+        "early_detections": 15
+      }
+    },
+    "silo_warehouse": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.42505133470225875,
+        "root_cause_acc_of_detected": 0.6183574879227053,
+        "root_cause_acc_overall": 0.26283367556468173,
+        "root_cause_any_active": 0.2792607802874743,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 54,
+        "false_alert_per_store_month": 0.72,
+        "early_detections": 4
+      }
+    },
+    "silo_payments": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.10472279260780287,
+        "root_cause_acc_of_detected": 0.9411764705882353,
+        "root_cause_acc_overall": 0.09856262833675565,
+        "root_cause_any_active": 0.030800821355236138,
+        "median_delay_min": -15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 30,
+        "false_alert_per_store_month": 0.4,
+        "early_detections": 34
+      }
+    },
+    "random_forest_fusion": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.9014373716632443,
+        "root_cause_acc_of_detected": 0.9931662870159453,
+        "root_cause_acc_overall": 0.8952772073921971,
+        "root_cause_any_active": 0.8850102669404517,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 9,
+        "false_alert_per_store_month": 0.12,
+        "early_detections": 8
+      }
+    },
+    "hgb_fusion": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.9014373716632443,
+        "root_cause_acc_of_detected": 0.9931662870159453,
+        "root_cause_acc_overall": 0.8952772073921971,
+        "root_cause_any_active": 0.8870636550308009,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 7,
+        "false_alert_per_store_month": 0.09333333333333334,
+        "early_detections": 7
+      }
+    },
+    "hgb_fusion_plus_unknown_escalation": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.8952772073921971,
+        "root_cause_acc_of_detected": 0.9403669724770642,
+        "root_cause_acc_overall": 0.8418891170431212,
+        "root_cause_any_active": 0.8357289527720739,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 35,
+        "false_alert_per_store_month": 0.4666666666666667,
+        "early_detections": 29
+      }
+    },
+    "sensors_only": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.25667351129363447,
+        "root_cause_acc_of_detected": 0.904,
+        "root_cause_acc_overall": 0.23203285420944558,
+        "root_cause_any_active": 0.25667351129363447,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 1,
+        "false_alert_per_store_month": 0.013333333333333334,
+        "early_detections": 0
+      }
+    },
+    "complaints_only": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.4620123203285421,
+        "root_cause_acc_of_detected": 0.7644444444444445,
+        "root_cause_acc_overall": 0.3531827515400411,
+        "root_cause_any_active": 0.3490759753593429,
+        "median_delay_min": 75.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 541,
+        "false_alert_per_store_month": 7.213333333333333,
+        "early_detections": 6
+      }
+    },
+    "rider_app_only": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.5544147843942505,
+        "root_cause_acc_of_detected": 0.8555555555555555,
+        "root_cause_acc_overall": 0.47433264887063653,
+        "root_cause_any_active": 0.49691991786447637,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 70,
+        "false_alert_per_store_month": 0.9333333333333333,
+        "early_detections": 11
+      }
+    },
+    "warehouse_only": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.5112936344969199,
+        "root_cause_acc_of_detected": 0.714859437751004,
+        "root_cause_acc_overall": 0.3655030800821355,
+        "root_cause_any_active": 0.3921971252566735,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 5,
+        "false_alert_per_store_month": 0.06666666666666667,
+        "early_detections": 46
+      }
+    },
+    "payments_only": {
+      "incident": {
+        "incidents": 487,
+        "recall": 0.1273100616016427,
+        "root_cause_acc_of_detected": 0.9516129032258065,
+        "root_cause_acc_overall": 0.12114989733059549,
+        "root_cause_any_active": 0.1273100616016427,
+        "median_delay_min": 15.0,
+        "glitches": 76,
+        "glitch_wrong_action_rate": 0.0,
+        "false_alert_episodes": 6,
+        "false_alert_per_store_month": 0.08,
+        "early_detections": 0
+      }
+    }
+  },
+  "window": {
+    "rules": {
+      "accuracy": 0.9342870370370371,
+      "macro_f1": 0.43919695920044255,
+      "macro_f1_incident_classes": 0.37328840383675016,
+      "per_class": {
+        "normal": {
+          "precision": 0.9935,
+          "recall": 0.9409,
+          "f1-score": 0.9665,
+          "support": 210356
+        },
+        "freezer_failure": {
+          "precision": 0.5935,
+          "recall": 0.9543,
+          "f1-score": 0.7318,
+          "support": 1357
+        },
+        "rider_shortage": {
+          "precision": 0.9593,
+          "recall": 0.3734,
+          "f1-score": 0.5376,
+          "support": 948
+        },
+        "slow_picking": {
+          "precision": 0.9902,
+          "recall": 0.4372,
+          "f1-score": 0.6066,
+          "support": 693
+        },
+        "inventory_mismatch": {
+          "precision": 0.2513,
+          "recall": 0.8434,
+          "f1-score": 0.3872,
+          "support": 977
+        },
+        "payment_gateway": {
+          "precision": 0.1416,
+          "recall": 1.0,
+          "f1-score": 0.2481,
+          "support": 383
+        },
+        "power_failure": {
+          "precision": 0.0859,
+          "recall": 0.9805,
+          "f1-score": 0.158,
+          "support": 411
+        },
+        "demand_surge": {
+          "precision": 0.1986,
+          "recall": 0.3525,
+          "f1-score": 0.2541,
+          "support": 729
+        },
+        "sensor_glitch": {
+          "precision": 0.0337,
+          "recall": 0.4521,
+          "f1-score": 0.0628,
+          "support": 146
+        }
+      },
+      "confusion_matrix": [
+        [
+          197921,
+          731,
+          6,
+          0,
+          2380,
+          2258,
+          4169,
+          1036,
+          1855
+        ],
+        [
+          0,
+          1295,
+          0,
+          0,
+          0,
+          23,
+          39,
+          0,
+          0
+        ],
+        [
+          521,
+          17,
+          354,
+          0,
+          28,
+          7,
+          15,
+          0,
+          6
+        ],
+        [
+          328,
+          15,
+          8,
+          303,
+          12,
+          2,
+          14,
+          1,
+          10
+        ],
+        [
+          82,
+          19,
+          1,
+          3,
+          824,
+          17,
+          23,
+          0,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          383,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          403,
+          0,
+          0
+        ],
+        [
+          369,
+          28,
+          0,
+          0,
+          35,
+          6,
+          23,
+          257,
+          11
+        ],
+        [
+          0,
+          77,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          66
+        ]
+      ]
+    },
+    "causal": {
+      "accuracy": 0.9062222222222223,
+      "macro_f1": 0.3163151498135118,
+      "macro_f1_incident_classes": 0.23653730635363512,
+      "per_class": {
+        "normal": {
+          "precision": 0.9984,
+          "recall": 0.9143,
+          "f1-score": 0.9545,
+          "support": 210356
+        },
+        "freezer_failure": {
+          "precision": 0.6031,
+          "recall": 0.955,
+          "f1-score": 0.7393,
+          "support": 1357
+        },
+        "rider_shortage": {
+          "precision": 0.072,
+          "recall": 0.7743,
+          "f1-score": 0.1318,
+          "support": 948
+        },
+        "slow_picking": {
+          "precision": 0.1814,
+          "recall": 0.8326,
+          "f1-score": 0.2979,
+          "support": 693
+        },
+        "inventory_mismatch": {
+          "precision": 0.2548,
+          "recall": 0.2876,
+          "f1-score": 0.2702,
+          "support": 977
+        },
+        "payment_gateway": {
+          "precision": 0.084,
+          "recall": 0.9687,
+          "f1-score": 0.1546,
+          "support": 383
+        },
+        "power_failure": {
+          "precision": 0.2742,
+          "recall": 0.1995,
+          "f1-score": 0.231,
+          "support": 411
+        },
+        "demand_surge": {
+          "precision": 0.0153,
+          "recall": 0.0027,
+          "f1-score": 0.0047,
+          "support": 729
+        },
+        "sensor_glitch": {
+          "precision": 0.0339,
+          "recall": 0.4384,
+          "f1-score": 0.0629,
+          "support": 146
+        }
+      },
+      "confusion_matrix": [
+        [
+          192337,
+          728,
+          8727,
+          1589,
+          813,
+          4037,
+          179,
+          129,
+          1817
+        ],
+        [
+          0,
+          1296,
+          10,
+          13,
+          3,
+          1,
+          34,
+          0,
+          0
+        ],
+        [
+          192,
+          9,
+          734,
+          5,
+          3,
+          3,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          6,
+          107,
+          577,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          7,
+          32,
+          652,
+          281,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          1,
+          371,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          15,
+          312,
+          0,
+          2,
+          82,
+          0,
+          0
+        ],
+        [
+          101,
+          22,
+          566,
+          31,
+          1,
+          1,
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          76,
+          2,
+          1,
+          0,
+          0,
+          3,
+          0,
+          64
+        ]
+      ]
+    },
+    "random_forest_fusion": {
+      "accuracy": 0.9982777777777778,
+      "macro_f1": 0.9642683484860376,
+      "macro_f1_incident_classes": 0.9598705503389307,
+      "per_class": {
+        "normal": {
+          "precision": 0.9998,
+          "recall": 0.9991,
+          "f1-score": 0.9995,
+          "support": 210356
+        },
+        "freezer_failure": {
+          "precision": 0.9363,
+          "recall": 0.9749,
+          "f1-score": 0.9552,
+          "support": 1357
+        },
+        "rider_shortage": {
+          "precision": 0.9126,
+          "recall": 0.9357,
+          "f1-score": 0.924,
+          "support": 948
+        },
+        "slow_picking": {
+          "precision": 0.9719,
+          "recall": 1.0,
+          "f1-score": 0.9858,
+          "support": 693
+        },
+        "inventory_mismatch": {
+          "precision": 0.9368,
+          "recall": 0.9857,
+          "f1-score": 0.9606,
+          "support": 977
+        },
+        "payment_gateway": {
+          "precision": 1.0,
+          "recall": 0.9556,
+          "f1-score": 0.9773,
+          "support": 383
+        },
+        "power_failure": {
+          "precision": 0.932,
+          "recall": 1.0,
+          "f1-score": 0.9648,
+          "support": 411
+        },
+        "demand_surge": {
+          "precision": 0.9507,
+          "recall": 0.9259,
+          "f1-score": 0.9382,
+          "support": 729
+        },
+        "sensor_glitch": {
+          "precision": 0.9539,
+          "recall": 0.9932,
+          "f1-score": 0.9732,
+          "support": 146
+        }
+      },
+      "confusion_matrix": [
+        [
+          210165,
+          74,
+          78,
+          5,
+          0,
+          0,
+          0,
+          28,
+          6
+        ],
+        [
+          0,
+          1323,
+          0,
+          0,
+          17,
+          0,
+          15,
+          2,
+          0
+        ],
+        [
+          31,
+          9,
+          887,
+          0,
+          15,
+          0,
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          693,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          10,
+          963,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0,
+          6,
+          366,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          411,
+          0,
+          0
+        ],
+        [
+          9,
+          2,
+          2,
+          5,
+          27,
+          0,
+          9,
+          675,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          145
+        ]
+      ]
+    },
+    "hgb_fusion": {
+      "accuracy": 0.9988518518518519,
+      "macro_f1": 0.9720061231780025,
+      "macro_f1_incident_classes": 0.9685452231091405,
+      "per_class": {
+        "normal": {
+          "precision": 0.9999,
+          "recall": 0.9995,
+          "f1-score": 0.9997,
+          "support": 210356
+        },
+        "freezer_failure": {
+          "precision": 0.9962,
+          "recall": 0.9786,
+          "f1-score": 0.9874,
+          "support": 1357
+        },
+        "rider_shortage": {
+          "precision": 0.9233,
+          "recall": 0.9652,
+          "f1-score": 0.9438,
+          "support": 948
+        },
+        "slow_picking": {
+          "precision": 0.9787,
+          "recall": 0.9928,
+          "f1-score": 0.9857,
+          "support": 693
+        },
+        "inventory_mismatch": {
+          "precision": 0.9441,
+          "recall": 0.9857,
+          "f1-score": 0.9644,
+          "support": 977
+        },
+        "payment_gateway": {
+          "precision": 1.0,
+          "recall": 0.953,
+          "f1-score": 0.9759,
+          "support": 383
+        },
+        "power_failure": {
+          "precision": 0.9384,
+          "recall": 1.0,
+          "f1-score": 0.9682,
+          "support": 411
+        },
+        "demand_surge": {
+          "precision": 0.9499,
+          "recall": 0.9369,
+          "f1-score": 0.9434,
+          "support": 729
+        },
+        "sensor_glitch": {
+          "precision": 0.973,
+          "recall": 0.9863,
+          "f1-score": 0.9796,
+          "support": 146
+        }
+      },
+      "confusion_matrix": [
+        [
+          210255,
+          3,
+          62,
+          0,
+          1,
+          0,
+          0,
+          31,
+          4
+        ],
+        [
+          0,
+          1328,
+          0,
+          0,
+          15,
+          0,
+          13,
+          1,
+          0
+        ],
+        [
+          21,
+          1,
+          915,
+          0,
+          7,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          688,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          10,
+          963,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          7,
+          365,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          411,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          5,
+          27,
+          0,
+          8,
+          683,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          144
+        ]
+      ]
+    }
+  },
+  "results_table_order": [
+    "rules",
+    "causal",
+    "silo_sensors",
+    "silo_complaints",
+    "silo_rider_app",
+    "silo_warehouse",
+    "silo_payments",
+    "random_forest_fusion",
+    "hgb_fusion",
+    "hgb_fusion_plus_unknown_escalation",
+    "sensors_only",
+    "complaints_only",
+    "rider_app_only",
+    "warehouse_only",
+    "payments_only"
+  ],
+  "calibration": [
+    {
+      "lo": 0.5,
+      "hi": 0.55,
+      "n": 17,
+      "mean_conf": 0.525,
+      "accuracy": 0.176
+    },
+    {
+      "lo": 0.55,
+      "hi": 0.6,
+      "n": 26,
+      "mean_conf": 0.575,
+      "accuracy": 0.462
+    },
+    {
+      "lo": 0.6,
+      "hi": 0.65,
+      "n": 22,
+      "mean_conf": 0.627,
+      "accuracy": 0.409
+    },
+    {
+      "lo": 0.65,
+      "hi": 0.7,
+      "n": 21,
+      "mean_conf": 0.676,
+      "accuracy": 0.381
+    },
+    {
+      "lo": 0.7,
+      "hi": 0.75,
+      "n": 24,
+      "mean_conf": 0.725,
+      "accuracy": 0.333
+    },
+    {
+      "lo": 0.75,
+      "hi": 0.8,
+      "n": 28,
+      "mean_conf": 0.775,
+      "accuracy": 0.5
+    },
+    {
+      "lo": 0.8,
+      "hi": 0.85,
+      "n": 30,
+      "mean_conf": 0.823,
+      "accuracy": 0.467
+    },
+    {
+      "lo": 0.85,
+      "hi": 0.9,
+      "n": 44,
+      "mean_conf": 0.874,
+      "accuracy": 0.545
+    },
+    {
+      "lo": 0.9,
+      "hi": 0.95,
+      "n": 56,
+      "mean_conf": 0.93,
+      "accuracy": 0.732
+    },
+    {
+      "lo": 0.95,
+      "hi": 1.0,
+      "n": 5441,
+      "mean_conf": 0.999,
+      "accuracy": 0.985
+    }
+  ],
+  "decisions_on_real_incidents": {
+    "detected": 436,
+    "escalated": 29,
+    "auto": 407,
+    "auto_correct": 0.995085995085995,
+    "ood_flag_rate": 0.0045871559633027525,
+    "conf_threshold": 0.7
+  },
+  "per_type_hgb_fusion": {
+    "demand_surge": {
+      "incidents": 75,
+      "recall": 0.92,
+      "root_cause_acc": 0.893,
+      "median_delay_min": 15.0
+    },
+    "freezer_failure": {
+      "incidents": 82,
+      "recall": 0.927,
+      "root_cause_acc": 0.927,
+      "median_delay_min": 15.0
+    },
+    "inventory_mismatch": {
+      "incidents": 81,
+      "recall": 0.852,
+      "root_cause_acc": 0.852,
+      "median_delay_min": 15.0
+    },
+    "payment_gateway": {
+      "incidents": 51,
+      "recall": 0.941,
+      "root_cause_acc": 0.941,
+      "median_delay_min": 15.0
+    },
+    "power_failure": {
+      "incidents": 42,
+      "recall": 0.881,
+      "root_cause_acc": 0.881,
+      "median_delay_min": 15.0
+    },
+    "rider_shortage": {
+      "incidents": 90,
+      "recall": 0.9,
+      "root_cause_acc": 0.9,
+      "median_delay_min": 15.0
+    },
+    "slow_picking": {
+      "incidents": 66,
+      "recall": 0.894,
+      "root_cause_acc": 0.879,
+      "median_delay_min": 15.0
+    }
+  },
+  "unknown_scenario": {
+    "incidents": 30,
+    "alerted": 30,
+    "escalated": 30,
+    "auto_acted": 0,
+    "auto_class": [],
+    "escalation_rate_of_alerted": 1.0,
+    "missed_entirely": 0
+  }
+}
